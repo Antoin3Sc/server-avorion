@@ -1,0 +1,15 @@
+services:
+  avorion:
+    build: ./docker
+    container_name: avorion-server
+    ports:
+      - "27000:27000/udp"
+      - "27003:27003/udp"
+      - "27020:27020/udp"
+      - "27021:27021/udp"
+    volumes:
+      - ./avorion-data:/home/steam/.avorion/galaxies/avorion_galaxy
+    environment:
+      - GALAXY_NAME=avorion_galaxy
+      - EXTRA_ARGS=--workerThreads 6 --generatorThreads 4 --rcon-password "Plop123!"
+    restart: unless-stopped
