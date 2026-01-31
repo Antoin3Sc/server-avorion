@@ -1,7 +1,7 @@
 services:
   avorion:
     build: ./docker
-    container_name: avorion-server
+    container_name: xavorion-server
     ports:
       - "27000:27000/udp"
       - "27003:27003/udp"
